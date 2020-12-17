@@ -6,4 +6,4 @@ This wiki is all about using the FPA-template and script, as well as research to
 
 * [Using the template](https://github.com/jilleb/MQB-FPA/wiki/using-the-template)
 * [Using the script](https://github.com/jilleb/MQB-FPA/wiki/using-the-script)
-* [Dataset specifics](https://github.com/jilleb/MQB-FPA/wiki/dataset-specifics)
+* [Dataset](https://github.com/jilleb/MQB-FPA/wiki/dataset)

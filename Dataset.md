@@ -16,7 +16,7 @@ This is a very relevant set of bytes, containing what profile buttons are showin
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x032D.png?raw=true)
 
-This translates to the following buttons (**if** your car has the FECs for all of them!):
+This translates to the following buttons (**_if_** your car has the FECs for all of them!):
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_profiles_buttons_1.png?raw=true)
 

@@ -16,13 +16,17 @@ This is a very relevant set of bytes, containing what profile buttons are showin
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x032D.png?raw=true)
 
-This translates to the following buttons (**_if_** your car has the FECs for all of them!):
+This translates to the following buttons (**_if_** your car has the FECs for all of them! Most cars don't have an Offroad FEC, which means the button would be hidden):
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_profiles_buttons_1.png?raw=true)
 
 If you would change the value in the 3rd position to "06" instead of "03", it would become:
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_profiles_buttons_2.png?raw=true)
+
+*Note*: This works, even without the FEC for Race.
+
+*Note2*: This change will not turn your profile into a Race profile, it will only change the appearance in the user interface and OBD-measurements channel by Race. It's a cool little modification, but it doesn't add any FECs to your car or make the engine run in Race mode all of a sudden. All other profile properties will remain like they were before the modification of this byte.
 
 I've seen the following values being used:
 * 0x00: not set  

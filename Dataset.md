@@ -14,7 +14,7 @@ There's a lot of unknown data in the area between the header and 0x0296. I've wr
 ## 0x32D - 0x339: Profiles
 This is a very relevant set of bytes, containing what profile buttons are showing on screen when you press the button. There are 12 profile positions. In this example, 6 bytes are actually filled in. If you set a byte here, it will set a given profile name/graphic to a given profile. In the example, you see profile positions 0, 1, 2, 3, 4 and 6 holding data.
 
-![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_032D.png?raw=true)
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x032D.png?raw=true)
 
 This translates to the following buttons (**if** your car has the FECs for all of them!):
 

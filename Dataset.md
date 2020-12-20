@@ -58,7 +58,7 @@ The following values are known:
 * 0x2a: Unknown profile 2 
 * 0xFF: none
 
-## 0x339 - 0x345: Profile it returns to after restart
+## 0x339 - 0x345: Profile position it returns to after restart
 This range determines what profile position it returns to after restarting the car. In the next example, it will return to the same profile after restart, except when it's in offroad-mode (4th position), then it will return to Normal upon restart. 
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x0339.png?raw=true)
@@ -66,6 +66,91 @@ This range determines what profile position it returns to after restarting the c
 The following values are possible:
 * 0x00 to 0x0B: the 12 profile positions
 * 0xFF: Not set
+
+
+## 0x365 - 0x4CD: Profile settings
+This range consists of 12 sets of 30 bytes. Each set is a profile, so there are 12 profiles. Each profile consists of 30 bytes that define a specific setting. In the next example, you see 13 positions with data. On itself it has no meaning, but looking at the 30 bytes at 0x4CD, you will know what controls are at which byte position. 
+
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x0365.png?raw=true)
+
+The current values are known: The real meaning of each of these, is defined at 0x4EB
+* 0x0: not set
+* 0x1: Comfort
+* 0x2: Normal
+* 0x3: Sport
+* 0x4: Off-road
+* 0x5: Eco
+* 0x6: Race
+* 0x7: Individual
+* 0x8: Config 8
+* 0x9: Config 9
+* 0xa: Config 10
+* 0xb: Config 11
+* 0xc: Config 12
+
+
+## 0x4CD - 0x4EB: Controls
+Each byte defines a specific control at the position used in the previous range. 
+
+The current values are known:
+
+* 0x00: not set
+* 0x01: Engine
+* 0x02: Start-stop system
+* 0x03: Gearbox
+* 0x04: Rear differential Lock
+* 0x05: Steering
+* 0x06: Progressive Steering
+* 0x07: DCC
+* 0x08: Airco
+* 0x09: ACC
+* 0x0A: Interior Engine Sound
+* 0x0B: Motorway Light
+* 0x0C: Background Lighting
+* 0x0D: Air suspension
+* 0x0E: Automatic Belt pre-tensioning
+* 0x0F: Seat Bolster Setting
+* 0x10: Route Option
+* 0x11: Navigation
+* 0x12: DSG Coasting
+* 0x13: Eco tips
+* 0x14: Exterior engine sound
+* 0x15: Front differential lock
+* 0x16: Center differential lock
+* 0x17: Four-wheel drive
+* 0x18: Electronic torque vectoring(Audi-Text)
+* 0x19: Anti-slip regulation
+* 0x1A: Headlight control
+* 0x1B: Rear spoiler
+* 0x1C: ESC System
+* 0x1D: Rear Axle Steering
+* 0x1E: Adaptive body roll compens
+* 0x1F: Road recognitiion
+* 0x20: Hybrid drive
+* 0x21: Drive
+* 0x22: Chassis
+* 0x23: Exhaust valves
+* 0x24: Engine Sound
+* 0x25: Passenger Compartment
+* 0x26: Driver's seat
+* 0x27: Tyre pressure monitoring syst.
+* 0x28: Lane Assist
+* 0x29: Aggregatelagerung(Audi-Text)
+* 0x2A: Magnetic ride (Audi-Text)
+* 0x2B: Sport Select chassis
+* 0x2C: Hill Descent Assist
+* 0x2D: Hill Hold Assist
+* 0x2E: Parking assist
+* 0x2F: Instrument cluster
+* 0x30: Infotainment system
+* 0x31: Eco driving tips
+* 0x32: Speed adjustment
+* 0x33: Electronic engine sound
+* 0x34: Nothing displays, just Engine
+* 0x35: Nothing displays, just Engine
+* 0x36: ESC System
+* 0x37: Nothing displays
+* 0x4c: Freilauf_DefaultON
 
 
 -- more will be added in the upcoming days -- 

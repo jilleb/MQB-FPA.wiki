@@ -59,3 +59,5 @@ I've seen the following values being used:
 * 0xFF: none
 
 
+
+-- more will be added in the upcoming days -- 

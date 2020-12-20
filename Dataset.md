@@ -28,7 +28,7 @@ If you would change the value in the 3rd position to "06" instead of "03", it wo
 
 *Note2*: This change will not turn your profile into a Race profile, it will only change the appearance in the user interface and OBD-measurements channel by Race. It's a cool little modification, but it doesn't add any FECs to your car or make the engine run in Race mode all of a sudden. All other profile properties will remain like they were before the modification of this byte.
 
-I've seen the following values being used:
+The following values are known:
 * 0x00: not set  
 * 0x01: Comfort  
 * 0x02: Auto/Normal  
@@ -58,6 +58,14 @@ I've seen the following values being used:
 * 0x2a: Unknown profile 2 
 * 0xFF: none
 
+## 0x339 - 0x345: Profile it returns to after restart
+This range determines what profile position it returns to after restarting the car. In the next example, it will return to the same profile after restart, except when it's in offroad-mode (4th position), then it will return to Normal upon restart. 
+
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x0339.png?raw=true)
+
+The following values are possible:
+* 0x00 to 0x0B: the 12 profile positions
+* 0xFF: Not set
 
 
 -- more will be added in the upcoming days -- 

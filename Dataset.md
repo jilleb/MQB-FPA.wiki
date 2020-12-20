@@ -90,7 +90,7 @@ The current values are known: The real meaning of each of these, is defined at 0
 
 
 ## 0x4CD - 0x4EB: Controls
-Each byte defines a specific control at the position used in the previous range. 
+Each byte defines a specific control at the position used in the previous range. If you set one, and don't see it, it could be that a setting is grouped, hidden or doesn't have any settings underneath.
 
 The current values are known:
 

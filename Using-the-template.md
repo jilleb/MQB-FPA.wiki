@@ -15,7 +15,7 @@ Place the template in %UserProfile%\Documents\SweetScape\010 Templates\Repositor
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/pastefromhex.png?raw=true)
 
 
-* The 0x00-shaped hex data is now pasted into the hex view.
+* The 0x00-shaped hex data is now pasted into the hex view. If you see 0x00-shaped ASCII on the right side of your screen, you didn't paste as hex text.
 
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/rawhex.png?raw=true)
 

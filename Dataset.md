@@ -153,7 +153,7 @@ The current values are known:
 * 0x4c: Freilauf_DefaultON
 
 ## 0x7D6- 0x7FA: Button order
-In case you want to switch around the button order, these are the bytes you're looking for. It's a prioritized list, where the first item will be left on the FPA mode selection screen. When a profile number is not on this list, it will added to the right hand of the screen, and cannot be selected when browsing through the profiles by pressing the button. The following example speaks for itself.
+In case you want to switch around the button order, these are the bytes you're looking for. It's a prioritized list, where the first item will be left on the FPA mode selection screen. When a profile number is not on this list, it will added to the right hand of the screen, and cannot be selected when browsing through the profiles by pressing the button. The following example speaks for itself. It is possible that this byte range extends a bit further, but I wasn't able to test with more than 9 profiles on my car.
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x07D6.png?raw=true)
 
 

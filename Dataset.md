@@ -153,4 +153,42 @@ The current values are known:
 * 0x4c: Freilauf_DefaultON
 
 
+## 0x8C2 - 0x8CE: Banner on AID
+On the Virtual Cockpit / Active Info Display, a banner can be displayed that explains what profile is set. Depending on the car, brand and chosen profile, it will display a logo or some text.
+
+In the following example, you see what profile names/banners are shown on the AID, but there are many more possibilities.
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x08C2.png?raw=true)
+
+The following are known values:
+* 0x00: Not set
+* 0x01: Comfort
+* 0x02: Normal
+* 0x03: Sport
+* 0x04: Offroad
+* 0x05: Eco
+* 0x06: Individual
+* 0x07: Race / Cupra
+* 0x08: Eco
+* 0x09: Eco: driving and performance restricted
+* 0x0a: E-mode
+* 0x0b: Hybrid auto
+* 0x0c: Battery hold
+* 0x0d: Battery charge
+* 0x0e: E-mode currently not available
+* 0x0f: Eco+
+* 0x10: Snow
+* 0x11: Normal
+* 0x12: Offroad individual, check individual settings
+* 0x13: Auto
+* 0x14: Driving mode unable to switch
+* 0x15: Hybrid mode, unable to switch
+* 0x16: Driving mode eco not available
+* 0x17: Driving mode normal is not available
+* 0x18: Mode Battery hold not available
+* 0x19: Driving mode normal is not available
+* 0x1A: Mode Battery charge not available
+* 0x1B: GTE off        
+* 0x1C: GTE logo
+
+
 -- more will be added in the upcoming days -- 

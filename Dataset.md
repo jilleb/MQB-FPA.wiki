@@ -26,7 +26,7 @@ If you would change the value in the 3rd position to "06" instead of "03", it wo
 
 *Note*: This works, even without the FEC for Race.
 
-*Note2*: This change will not turn your profile into a Race profile, it will only change the appearance in the user interface and OBD-measurements channel by Race. It's a cool little modification, but it doesn't add any FECs to your car or make the engine run in Race mode all of a sudden. All other profile properties will remain like they were before the modification of this byte.
+*Note2*: This change will not turn your profile into a Race profile, it will only change the appearance in the user interface and OBD-measurements channel by Race. It's a cool little modification, but it doesn't add any FECs to your car or make the engine run in Race mode all of a sudden. All other profile properties will remain like they were before the modification of this byte. (Note: Race mode is called Cupra on Seat)
 
 The following values are known:
 * 0x00: not set  
@@ -35,7 +35,7 @@ The following values are known:
 * 0x03: Dynamic/Sport  
 * 0x04: Offroad 
 * 0x05: Eco/Economy 
-* 0x06: Race 
+* 0x06: Race/Cupra
 * 0x07: Individual 
 * 0x08: Range/PHEV 1 
 * 0x09: Lift/PHEV 2 
@@ -152,6 +152,11 @@ The current values are known:
 * 0x37: Nothing displays
 * 0x4c: Freilauf_DefaultON
 
+## 0x7D6- 0x7FA: Button order
+In case you want to switch around the button order, these are the bytes you're looking for. It's a prioritized list, where the first item will be left on the FPA mode selection screen. When a profile number is not on this list, it will added to the right hand of the screen, and cannot be selected when browsing through the profiles by pressing the button. The following example speaks for itself.
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x07D6.png?raw=true)
+
+
 
 ## 0x8C2 - 0x8CE: Banner on AID
 On the Virtual Cockpit / Active Info Display, a banner can be displayed that explains what profile is set. Depending on the car, brand and chosen profile, it will display a logo or some text.
@@ -189,6 +194,8 @@ The following are known values:
 * 0x1A: Mode Battery charge not available
 * 0x1B: GTE off        
 * 0x1C: GTE logo
+
+
 
 
 -- more will be added in the upcoming days -- 

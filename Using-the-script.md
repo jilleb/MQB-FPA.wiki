@@ -13,7 +13,7 @@ It's used to generate either an ODIS or VCP XML file that can be used to flash t
 
 `saveAddress = 1;   // This will use 0x2388 as flashing address. (older gateway firmware versions)`
 
-If you want, you can let the script ask for your input each time you run it.
+* If you want, you can let the script ask for your input each time you run it.
 You can do so by uncommenting the following lines:
 
 `//saveFormat = InputRadioButtonBox("Output Format", "Choose output format", 0, "VCP", "ODIS");`

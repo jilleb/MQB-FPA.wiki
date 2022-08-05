@@ -9,6 +9,12 @@ The most relevant data here is from the first 4 byte. Bytes 0 to 4 hold the vers
 # Unknown data
 There's a lot of unknown data in the area between the header and 0x0296. I've written down some examples of data I've seen in OEM datasets, but haven't yet found the relevance of most of them. I marked them in red.
 
+# 0x296 - 0x2D2: Control is allowed to change
+These 60 bytes determine whether or not a given control can be changed when a certain profile is selected. Each byte is a bitfield, and each bit represents a profile. In the image you see the data parsed on the right, where it can be changed. In the Output console you see the bitfield parsed together with the controls. Each "1" means a control can be changed in that specific mode, "0" makes the control ineffective. (NB: IREOSNC stands for Individual, Race, Eco, Offroad, Sport, Normal, Comfort).
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/changeallowed.png?raw=true)
+
+
+
 # Profile data
 
 ## 0x32D - 0x339: Profiles
@@ -194,6 +200,34 @@ The following are known values:
 * 0x1A: Mode Battery charge not available
 * 0x1B: GTE off        
 * 0x1C: GTE logo
+
+
+## 0x8E3: Mode Light
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/modelighton.png?raw=true)
+These set of 12 bytes determine whether or not the LED on the driving mode button is on or off, when one of the 12 profiles is chosen.
+The following are known values:
+* 00 = Off
+* 01 = On
+* 02 = Blink 
+* 03 = ?
+
+
+
+## 0x8FB - 0x9EB: Request values
+This is one of the most important parts of the dataset. It contains a matrix that holds the request values that are being sent to a control module when choosing a specific profile. Looking at the data, it might look quite vague:
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/requestvalues.png?raw=true)
+
+In the output console it gets a bit more clear, because the data is now mapped to the controls and profile numbers:
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/requestvalues_2.png?raw=true)
+
+When pasting the data to Excel, and applying conditional formatting, it gets even more clear:
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/requestvalues_3.png?raw=true)
+
+Let's look at the Air Conditioning. In the table you see it has a value for Normal (2) and Eco (5). When you select the profile, while reading the control module's live measurements over OBD2, under Driving Profile Selection, you will see a "Request value" and "Actual value". When a request value is recognized by the control module, the actual value will change accordingly. 
+
+Making changes to this table leads to additional or different values being sent from the gateway to a control module. This has the potential to unlock more functionality in your car. Some Air conditioning softwares offer additional behavior. For instance "1" (Comfort) is accepted in some cases.
+
+Allowed values here are in the range of 0 to F. Note: 4-bit data is used, so each byte covers 2 profiles!
 
 
 

@@ -158,7 +158,38 @@ The current values are known:
 * 0x37: Nothing displays
 * 0x4c: Freilauf_DefaultON
 
-## 0x7D6- 0x7FA: Button order
+## 0x4EB - 0x7BB: Options on the HMI
+This range determines the options that are showing in the infotainment, when you press the (i) icon in the upper corner of the profile screen, or when using the Individual profile. 
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/individual_options.png?raw=true)
+
+In the example you see the first profile position, which is "Comfort" in the case of most datasets. The values on the screen translate as:
+```  Comfort HMI shows the following settings: 
+ Position  Control                         setting: 
+  0 	 Engine                        : Comfort (0002) 
+  1 	 Steering                      : Normal (0004) 
+  2 	 HVAC (Air Conditioning)       : Normal (0004) 
+  3 	 DCC                           : Comfort (0002) 
+  4 	 ACC                           : Comfort (0002) 
+  5 	 Front Differential Lock       : Normal (0004) 
+```
+The logic here is as fairly straightforward. The name on the screen is determined by a bitfield:
+
+| **15** | **14** | **13** | **12** | **11** | **10** | **9** | **8** | **7** | **6** | **5** | **4**   | **3** | **2**  | **1**   | **0** |
+|:------:|:------:|:------:|:------:|:------:|:------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-------:|:-----:|:------:|:-------:|:-----:|
+| ?      | ?      | Sand   | ?      | ?      | Snow   | Off   | On    | Eco+  | Race  | Eco   | Offroad | Sport | Normal | Comfort | ?     |
+
+In the 7th profile, (6th position when counting from 0), you will find all the options you can choose from in the Individual Profile:
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/individual_profile.png?raw=true)
+
+In the infotainment, there's a pulldown menu where you can choose between several options:
+![](https://github.com/jilleb/MQB-FPA/blob/main/images/infotainment_options.jpg?raw=true)
+
+The same bitfield logic determines which of these options you can choose from. You can select multiple bits and they will show as seperate options in the screen. Note: not all bits have a valid label in the infotainment software, and therefore can't be used.
+
+An example:
+The control at position 0 has value 0x006A in the invididual profile. 0x006a = `0000 0000 0110 1010`, which means: Comfort, Sport, Eco,  Race, as you can see in the bitfield table.
+
+## 0x7D6 - 0x7FA: Button order
 In case you want to switch around the button order, these are the bytes you're looking for. It's a prioritized list, where the first item will be left on the FPA mode selection screen. When a profile number is not on this list, it will added to the right hand of the screen, and cannot be selected when browsing through the profiles by pressing the button. The following example speaks for itself. It is possible that this byte range extends a bit further, but I wasn't able to test with more than 9 profiles on my car.
 ![](https://github.com/jilleb/MQB-FPA/blob/main/images/dataset_0x07D6.png?raw=true)
 
